@@ -1,0 +1,35 @@
+{% extends 'books/base.html' %}
+
+{% block content %}
+
+<h2 class="mb-3">Book Form</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        {{ form.title.label_tag }}
+        {{ form.title }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.isbn.label_tag }}
+        {{ form.isbn }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.author.label_tag }}
+        {{ form.author }}
+    </div>
+
+    <div class="mb-3">
+        {{ form.available_copies.label_tag }}
+        {{ form.available_copies }}
+    </div>
+
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="{% url 'book_list' %}" class="btn btn-secondary">Cancel</a>
+
+</form>
+
+{% endblock %}
